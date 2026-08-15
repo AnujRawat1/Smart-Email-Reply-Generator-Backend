@@ -1,5 +1,5 @@
 # Use an official Maven image to build the application
-FROM maven:3.8.4-openjdk-17-slim AS build
+FROM maven:3.8.4-eclipse-temurin-17 AS build
 
 # Set the working directory in the container
 WORKDIR /app
@@ -12,8 +12,8 @@ RUN mvn dependency:go-offline
 COPY src ./src
 RUN  mvn clean package -DskipTests
 
-# Use an official OpenJDK runtime as a parent image
-FROM openjdk:17-jdk-slim
+# Use an official Eclipse Temurin runtime as a parent image
+FROM eclipse-temurin:17-jdk
 
 # Set the working directory in the container
 WORKDIR /app
